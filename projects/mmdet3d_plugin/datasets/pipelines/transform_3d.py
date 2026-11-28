@@ -139,6 +139,10 @@ class PhotoMetricDistortionMultiViewImage:
             assert img.dtype == np.float32, \
                 'PhotoMetricDistortion needs the input image of dtype np.float32,'\
                 ' please set "to_float32=True" in "LoadImageFromFile" pipeline'
+            if img.ndim == 2:
+                img = np.repeat(img[..., np.newaxis], 3, axis=2)
+            elif img.ndim == 3 and img.shape[2] == 1:
+                img = np.repeat(img, 3, axis=2)
             # random brightness
             if random.randint(2):
                 delta = random.uniform(-self.brightness_delta,

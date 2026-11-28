@@ -39,7 +39,7 @@ python setup.py install
 **7. Install other dependencies.**
 ```shell
 pip install timm
-pip install open3d-python
+pip install open3d
 ```
 
 **8. Install Chamfer Distance.**

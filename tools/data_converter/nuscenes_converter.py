@@ -210,6 +210,8 @@ def _fill_trainval_infos(nusc,
         occ_path = lidar_path
         occ_path = occ_path.replace('nuscenes', 'nuscenes_occ')
         occ_path = occ_path.replace('LIDAR_TOP/', '')
+        if not occ_path.endswith('.npy'):
+            occ_path = occ_path + '.npy'
 
         mmcv.check_file_exist(lidar_path)
         can_bus = _get_can_bus_info(nusc, nusc_can_bus, sample)

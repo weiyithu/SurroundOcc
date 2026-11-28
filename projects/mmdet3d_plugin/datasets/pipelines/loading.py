@@ -24,7 +24,12 @@ class LoadOccupancy(object):
 
     
     def __call__(self, results):
-        occ = np.load(results['occ_path'])
+        occ_path = results['occ_path']
+        if not os.path.exists(occ_path) and not occ_path.endswith('.npy'):
+            npy_path = occ_path + '.npy'
+            if os.path.exists(npy_path):
+                occ_path = npy_path
+        occ = np.load(occ_path)
         occ = occ.astype(np.float32)
         
         # class 0 is 'ignore' class
